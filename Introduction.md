@@ -1,5 +1,3 @@
-# Introduction
-
 Nightingale is an open-source tool that utilizes the power of Docker to provide a ready-to-use environment for penetration testers. With Nightingale, pentesters can easily set up and manage testing environments for web applications, network infrastructure, and other types of systems.
 
 Docker is a powerful technology that allows users to create isolated environments for their applications. In the context of penetration testing, this means that testers can set up a testing environment that is consistent and repeatable, which can save time and effort when re-running tests.
