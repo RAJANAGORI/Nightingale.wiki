@@ -1,5 +1,3 @@
-# Table of contents
-
 * [Nightingale: Docker for Pentesters](nightingale-docker-for-pentesters.md)
 * [Introduction](introduction.md)
 * [Architecture of Nightingale](architecture-of-nightingale.md)
