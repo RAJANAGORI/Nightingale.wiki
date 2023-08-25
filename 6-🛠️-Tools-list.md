@@ -1,5 +1,3 @@
-# Tools List
-
 ### Here is a list of tools supported by Nightingale
 
 ### Operating System
