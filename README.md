@@ -2,9 +2,9 @@
 
 Welcome to the Nightingale documentation! This guide will provide you with all the information you need to install and set up Nightingale, a powerful open-source tool that utilizes the power of Docker to provide a ready-to-use environment for penetration testing.&#x20;
 
-![](https://github.com/RAJANAGORI/documentation/blob/main/.gitbook/assets/Nightingale.png)
+<figure><img src=".gitbook/assets/Nightingale.png" alt=""><figcaption></figcaption></figure>
 
-### Why Nightingale?
+### Why Nightingale ?
 
 Penetration testing is a critical aspect of ensuring the security of any organization's IT infrastructure. However, setting up a testing environment can be time-consuming and complex, requiring the installation of multiple tools, frameworks, and programming languages. Additionally, maintaining consistency across different testing environments can be challenging. As a result, organizations often struggle to effectively perform penetration testing and identify vulnerabilities in their systems.
 

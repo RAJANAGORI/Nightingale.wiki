@@ -1,1 +1,7 @@
-![](https://github.com/RAJANAGORI/documentation/blob/main/.gitbook/assets/Nightingale-Map%201.png)
+---
+description: Explore the technical architecture of Nightingale in this guide
+---
+
+# Architecture of Nightingale
+
+<figure><img src=".gitbook/assets/Nightingale-Map 1.png" alt=""><figcaption></figcaption></figure>
