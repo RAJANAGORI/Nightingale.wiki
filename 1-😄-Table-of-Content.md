@@ -1,5 +1,0 @@
-* [Nightingale: Docker for Pentesters](https://github.com/RAJANAGORI/Nightingale/wiki/2-%F0%9F%9A%80-Nightingale-Docker-for-Pentesters.md)
-* [Introduction](https://github.com/RAJANAGORI/Nightingale/wiki/3-%F0%9F%98%89-Introduction.md)
-* [Architecture of Nightingale](https://github.com/RAJANAGORI/Nightingale/wiki/4-%F0%9F%98%81-Architecture-of-Nightingale.md)
-* [Installation and Setup](https://github.com/RAJANAGORI/Nightingale/wiki/5-%E2%9C%8C%F0%9F%8F%BC-Installation-and-Setup.md)
-* [Tools List](https://github.com/RAJANAGORI/Nightingale/wiki/5-%E2%9C%8C%F0%9F%8F%BC-Installation-and-Setup.md)

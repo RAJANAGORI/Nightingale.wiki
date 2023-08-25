@@ -1,4 +1,3 @@
-
 Welcome to the Installation and Setup guide for Nightingale! In this guide, we will walk you through the process of building and running the Nightingale Docker image, as well as providing some additional Docker tips and tricks to help you get the most out of this powerful open-source tool.
 
 ### **Prerequisites**
