@@ -1,20 +1,4 @@
 ## Helm Package for Nightingale 🦉
-
-Nightingale is an open-source tool that aims to address this problem by providing a ready-to-use environment for pentesters.
-
-This chart bootstraps a Nightingale deployment on a Kubernetes cluster using the Helm package manager.
-
-Let's Open Feathers in the Cloud: Nightingale Meets Kubernetes! 🌥️
-
-## Prerequisites
-
-- Kubernetes 1.19+
-- Helm 3.7+
-
-## Get Repository Info
-
-To add the Nightingale Helm repository and update it, run the following commands:
-## Helm Package for Nightingale 🦉
 Nightingale is an open-source tool that aims to address this problem by providing a ready-to-use environment for pentesters.
 
 This chart bootstraps a Nightingale deployment on a Kubernetes cluster using the Helm package manager.
