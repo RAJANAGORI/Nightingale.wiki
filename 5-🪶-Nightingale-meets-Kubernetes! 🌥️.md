@@ -1,4 +1,4 @@
-## Helm Package for Nightingale 🦉
+# Helm Package for Nightingale 🦉
 
 Nightingale is an open-source tool that aims to address this problem by providing a ready-to-use environment for pentesters.
 
@@ -13,21 +13,6 @@ Let's Open Feathers in the Cloud: Nightingale Meets Kubernetes! 🌥️
 
 ## Get Repository Info
 
-To add the Nightingale Helm repository and update it, run the following commands:
-## Helm Package for Nightingale 🦉
-Nightingale is an open-source tool that aims to address this problem by providing a ready-to-use environment for pentesters.
-
-This chart bootstraps a Nightingale deployment on a Kubernetes cluster using the Helm package manager.
-
-Let's Open Feathers in the Cloud: Nightingale Meets Kubernetes! 🌥️
-
-## Prerequisites
-prerequisites
-
-- Kubernetes 1.19+
-- Helm 3.7+
-
-## Get Repository Info
 To add the Nightingale Helm repository and update it, run the following commands:
 
 ```helm
@@ -36,13 +21,25 @@ helm repo update
 ```
 
 ## Install/Upgrade Chart
+
 Install the Nightingale chart with the release name `nightingale` in the `nightingale` namespace.
 
 ```helm
 helm upgrade --install nightingale nightingale/nightingale -n nightingale --create-namespace
 ```
 
+## Install/Upgrade the chart using just one command
+
+This command will add the Nightingale Helm repository, update it, and install the Nightingale chart with the release name `nightingale` in the `nightingale` namespace.
+
+```helm
+helm upgrade --install nightingale nightingale --repo https://rajanagori.github.io/Nightingale -n nightingale --create-namespace
+```
+
 ## Values
+
+The following table lists the configurable parameters of the Nightingale chart and their default values.
+
 | Key                         | Type   | Default                 |
 |-----------------------------|--------|-------------------------|
 | namespaceOverride           | String | ""                      |
@@ -79,6 +76,8 @@ helm upgrade --install nightingale nightingale/nightingale -n nightingale --crea
 | autoscaling.memoryUtilization | Int   | 95                      |
 
 ## Uninstall Chart
+
+Uninstall the Nightingale chart from the `nightingale` namespace.
 
 ```helm
 helm uninstall nightinfgale -n nightingale
