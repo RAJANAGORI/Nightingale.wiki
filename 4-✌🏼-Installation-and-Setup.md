@@ -57,6 +57,11 @@ docker run -it -p 0.0.0.0:8080:7681 -d ghcr.io/rajanagori/nightingale:stable tty
 
 This command will run the Nightingale container and map port 8080 of the host machine to port 7681 of the container. It also runs the **`ttyd`** command inside the container which allows you to access the container's terminal via a web browser by visiting **`http://localhost:8080`** in your browser.
 
+After accessing from browser, you have to run these two commands first to activate the python and go modules
+```bash
+activate python
+activate go
+```
 * To run MobSF along with Nightingale, run the following commands:
 
 ```bash
