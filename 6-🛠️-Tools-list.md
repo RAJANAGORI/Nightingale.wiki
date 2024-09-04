@@ -35,7 +35,7 @@
 
 * Website Tech Stack
   * Whatweb
-* sqlmal
+* sqlmap
 * amass
 * assetfinder
 * dirsearch
@@ -58,11 +58,19 @@
 * reconspider
 * john
 * hydra
+* Arjun
+* Katana
+* Trufflehog
+* Ghauri
+* Detect Secrects
+* Gitleaks
 
 ### Network VAPT tools
 
 * nmap
 * metasploit
+* Naabu
+* RustScan
 
 ### OSINT
 
@@ -95,6 +103,8 @@
 * Seclists
 * dirb
 * rockyou.txt
+* fuzzdb
+* Node Dirbuster
 
 ### Programming language Support
 
@@ -102,3 +112,4 @@
 * Java
 * Ruby
 * Nodejs
+* GO
