@@ -88,6 +88,8 @@
 * Mobile Security Framework - MobSF
 * Runtime Mobile Security - RMS
 * android-framework-res
+* frida tools
+* Objection
 
 ### Forensic and Red team Tools
 
