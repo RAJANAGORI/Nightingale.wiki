@@ -1,145 +1,268 @@
-Welcome to the Installation and Setup guide for Nightingale! In this guide, we will walk you through the process of building and running the Nightingale Docker image, as well as providing some additional Docker tips and tricks to help you get the most out of this powerful open-source tool.
+# Installation and Setup Guide for Nightingale
 
-### **Prerequisites**
+Welcome to the **Installation and Setup Guide** for **Nightingale**! This guide walks you through building and running the Nightingale Docker image. It also provides additional Docker tips and tricks to help you maximize the potential of this powerful open-source tool.
 
-Before getting started, you will need to have the following installed on your system:
+---
 
-* [**Docker**](https://www.docker.com/)
-* [**git**](https://git-scm.com/)
+## Prerequisites
 
-### **Docker Image Build and Run**
+Before you begin, ensure the following tools are installed on your system:
 
-* Take a clone of the Nightingale repository by running the following command in your terminal
+- [**Docker**](https://www.docker.com/)
+- [**Git**](https://git-scm.com/)
 
-```bash
-git clone --depth 1 <https://github.com/RAJANAGORI/Nightingale.git>
-```
+---
 
-This command will download the latest version of the Nightingale repository to your local machine.
+## Steps to Build the Docker Image
 
-* Change the directory to Nightingale by running the following command:
+### **For AMD Architecture**
 
-```bash
-cd Nightingale
-```
-
-This will navigate you to the Nightingale folder on your local machine.
-
-* Build the Docker Image by running the following command:
-
-```bash
-docker build -t <name_of_your_wish> .
-```
-
-This command will build the Nightingale Docker image with the tag `rajanagori/nightingale.`The **`.`** at the end of the command tells Docker to use the `Dockerfile`in the current directory.
-
-### _<mark style="color:red;">Note: If you want to use ZSH then replace it with BASH.</mark>_
-
-* If you want to go with the STABLE release, then use the Pre-Build image and follow the rest of the commands <mark style="color:green;">(RECOMMENDED)</mark>
-
-```docker
-docker pull ghcr.io/rajanagori/nightingale:stable
-```
-
-* After creating or pulling the Docker Image, log in to the image and start using Nightingale by running the following command:
-
-```bash
-docker run -ti --hostname nightingale ghcr.io/rajanagori/nightingale:stable /bin/bash
-```
-
-This command will run the Nightingale Docker container in interactive mode and will give you the terminal access to the container. The **`--hostname`** flag sets the hostname of the container to **`nightingale.`**
-
-* To access Nightingale's interactive terminal using a browser, run the following command:
-
-```bash
-docker run -it -p 0.0.0.0:8080:7681 -d ghcr.io/rajanagori/nightingale:stable ttyd -p 7681 bash
-```
-
-This command will run the Nightingale container and map port 8080 of the host machine to port 7681 of the container. It also runs the **`ttyd`** command inside the container which allows you to access the container's terminal via a web browser by visiting **`http://localhost:8080`** in your browser.
-
-After accessing from browser, you have to run these two commands first to activate the python and go modules
-```bash
-activate python
-activate go
-```
-* To run MobSF along with Nightingale, run the following commands:
-
-```bash
-docker run -it -p 0.0.0.0:8080:7681 -p 0.0.0.0:8081:8081 -d ghcr.io/rajanagori/nightingale:stable ttyd -p 7681 bash
-cd /home/tools_mobile_vapt/Mobile-Security-Framework-MobSF/
-source venv/bin/activate
-./run 0.0.0.0:8081 &
-```
-
-This will run the Nightingale container and map ports 8080 and 8081 of the host machine to ports 7681 and 8081 of the container respectively. The second command runs MobSF inside the container by activating the virtual environment and running the **`run`** command.
-
-* To bind your host machine directory to your container directory, use the following command:
-
-```bash
-docker run -it -p 0.0.0.0:8080:7681 -p 0.0.0.0:8081:8081 -v /<your_host_machine_directory_path>:/<your_container_directory_path> -d ghcr.io/rajanagori/nightingale:stable ttyd -p 7681 bash
-```
-
-This command will run the Nightingale container and map ports 8080 and 8081 of the host machine to ports 7681 and 8081 of the container respectively. It also binds the host machine directory specified in `<your_host_machine_directory_path> to the container directory specified in <your_container_directory_path>`. This allows you to access the files in the host machine directory from inside the container, and any changes made to the files in the container will be reflected in the host machine directory as well.
-
-### **Additional Docker Tips and Tricks**
-
-* To see a list of all running containers, use the command **`docker ps`**. To see a list of all containers, including stopped ones, use the command **`docker ps -a`**.
-* To stop a running container, use the command **`docker stop <container_id>`**.
-* To remove a container, use the command **`docker rm <container_id>`**.
-* To see the logs of a container, use the command **`docker logs <container_id>`**.
-* To open a shell inside a running container, use the command **`docker exec -it <container_id> /bin/bash`**.
-* To stop all running containers, use the command **`docker stop $(docker ps -q)`**.
-* To remove all containers, use the command **`docker rm $(docker ps -a -q)`**.
-
-#### Need some more tips and tricks
-
-*   **Persist Data**: You can use Docker volumes to persist data generated by the container even if the container is deleted. This can be useful for storing the results of penetration testing.\
-
-
+1. **Clone the Repository**
+    
+    Clone the Nightingale repository using the following command:
+    
     ```bash
-    docker run -ti -v <host_directory_path>:<container_directory_path> ghcr.io/rajanagori/nightingale:stable /bin/bash
+    git clone --depth 1 https://github.com/RAJANAGORI/Nightingale.git
     ```
-*   **Run Multiple Containers**: You can run multiple Nightingale containers in parallel by specifying different ports for each container. This allows you to run multiple penetration testing tasks at the same time.\
-
-
+    
+    The `--depth 1` option ensures only the latest commit is cloned, speeding up the process and saving space.
+    
+2. **Navigate to the Repository**
+    
+    Change your current directory to the Nightingale folder:
+    
     ```bash
-    docker run -ti -p <host_port1>:<container_port1> -p <host_port2>:<container_port2>  ghcr.io/rajanagori/nightingale:stable /bin/bash
+    cd Nightingale
     ```
-*   **Run in Detached Mode**: You can run Nightingale containers in detached mode by using the **`-d`** option. This allows you to run the container in the background and continue to use your terminal for other tasks.\
-
-
+    
+3. **Build the Docker Image**
+    
+    Build the Docker image with the following command:
+    
     ```bash
-    docker run -d -p <host_port>:<container_port>  ghcr.io/rajanagori/nightingale:stable /bin/bash
+    docker build -t rajanagori/nightingale:stable .
     ```
-*   **Use Environment Variables**: You can use environment variables to configure Nightingale, such as specifying the location of a configuration file. This allows you to easily switch between different configurations without having to rebuild the Docker image.\
+    
+    This command creates an image tagged as `rajanagori/nightingale:stable`. The `.` at the end specifies the current directory containing the `Dockerfile`.
+    
 
+---
 
+### **For ARM Architecture**
+
+1. **Clone the Repository**
+    
+    Follow the same cloning step as described above.
+    
+2. **Navigate to the ARM64 Directory**
+    
+    Change to the directory for ARM architecture:
+    
     ```bash
-    docker run -e <ENV_VAR>=<value> -p <host_port>:<container_port>  ghcr.io/rajanagori/nightingale:stable /bin/bash
+    cd Nightingale/architecture/arm64/v8
     ```
-*   **Automate with Docker Compose**: You can use Docker Compose to automate the process of building, running and managing multiple containers. This can be useful for setting up a testing environment with all the required tools in one go.\
-
-
+    
+3. **Build the ARM64 Image**
+    
+    Use the following command to build the Docker image for ARM architecture:
+    
     ```bash
-    docker-compose up
+    docker buildx build --platform linux/arm64 -t rajanagori/nightingale:arm64 .
     ```
+    
+    This command uses `buildx` to build an image compatible with ARM64 systems.
+    
 
-    This command will automate the process of building, running, and managing multiple containers defined in a \*\*`docker-compose.yml`\*\*file.&#x20;
-*   **Access the host machine from the container**: You can access your host machine's files and network from inside the container by using the **`--network host`** flag when running the container. This can be useful for performing testing on the host machine's network.\
+---
 
+## Using Pre-Built Docker Images
 
+If you prefer not to build the image yourself, pre-built images are available for both AMD and ARM64 architectures.
+
+### **For AMD Architecture**
+
+1. **Pull the Stable Release**
+    
+    Use the following command to pull the pre-built image:
+    
     ```bash
-    docker run --network host -p <host_port>:<container_port>  ghcr.io/rajanagori/nightingale:stable /bin/bash
+    docker pull ghcr.io/rajanagori/nightingale:stable
     ```
-*   **Use `--rm` flag while running container**: This flag will automatically remove the container when it exits, so you don't have to worry about cleaning up after yourself.\
+    
+2. **Run the Container**
+    
+    Start the container interactively:
+    
+    ```bash
+    docker run -ti --hostname nightingale ghcr.io/rajanagori/nightingale:stable /bin/bash
+    ```
+    
+    This command gives you terminal access to the container. The `--hostname` flag sets the container’s hostname to `nightingale`.
+    
+3. **Access the Container via Browser**
+    
+    To access the terminal in a browser, run:
+    
+    ```bash
+    docker run -it -p 8080:7681 -d ghcr.io/rajanagori/nightingale:stable ttyd -p 7681 bash
+    ```
+    
+    Open [http://localhost:8080](http://localhost:8080/) in your browser.
+    
+    After logging in, activate Python and Go modules:
+    
+    ```bash
+    activate python
+    activate go
+    ```
+    
+4. **Run MobSF**
+    
+    To use MobSF alongside Nightingale:
+    
+    ```bash
+    docker run -it -p 8080:7681 -p 8081:8081 -d ghcr.io/rajanagori/nightingale:stable ttyd -p 7681 bash
+    cd /home/tools_mobile_vapt/Mobile-Security-Framework-MobSF/
+    source venv/bin/activate
+    ./run 0.0.0.0:8081 &
+    ```
+    
+    Ports 8080 and 8081 on the host map to 7681 and 8081 in the container.
+    
+5. **Bind Host Directories to the Container**
+    
+    Use the following command to mount a host directory into the container:
+    
+    ```bash
+    docker run -it -p 8080:7681 -p 8081:8081 -v /<your_host_directory>:/<your_container_directory> -d ghcr.io/rajanagori/nightingale:stable ttyd -p 7681 bash
+    ```
+    
 
+### **For ARM64 Architecture (Including Mac)**
 
+Follow the same steps as above, replacing the `stable` tag with `arm64`.
+
+---
+
+## Additional Tips and Tricks
+
+1. **List Running Containers**
+    
+    ```bash
+    docker ps
+    ```
+    
+2. **Stop a Running Container**
+    
+    ```bash
+    docker stop <container_id>
+    ```
+    
+3. **Remove a Container**
+    
+    ```bash
+    docker rm <container_id>
+    ```
+    
+4. **View Logs**
+    
+    ```bash
+    docker logs <container_id>
+    ```
+    
+5. **Access a Running Container’s Shell**
+    
+    ```bash
+    docker exec -it <container_id> /bin/bash
+    ```
+    
+6. **Stop and Remove All Containers**
+    
+    ```bash
+    docker stop $(docker ps -q)docker rm $(docker ps -a -q)
+    ```
+    
+7. **Persistent Data Using Volumes**
+    
+    ```bash
+    docker run -ti -v <host_dir>:<container_dir> ghcr.io/rajanagori/nightingale:stable /bin/bash
+    ```
+    
+8. **Run Containers in Detached Mode**
+    
+    ```bash
+    docker run -d -p <host_port>:<container_port> ghcr.io/rajanagori/nightingale:stable /bin/bash
+    ```
+    
+9. **Set Environment Variables**
+    
+    ```bash
+    docker run -e <ENV_VAR>=<value> -p <host_port>:<container_port> ghcr.io/rajanagori/nightingale:stable /bin/bash
+    ```
+    
+10. **Access Host Network**
+    
+    ```bash
+    docker run --network host -p <host_port>:<container_port> ghcr.io/rajanagori/nightingale:stable /bin/bash
+    ```
+    
+11. **Auto-Remove Containers**
+    
     ```bash
     docker run --rm -p <host_port>:<container_port> ghcr.io/rajanagori/nightingale:stable /bin/bash
     ```
-*   **Use --name flag while running container**: This flag allows you to specify a name for the container, making it easier to identify and manage.\
-
-
-    ```bash
-    docker run --name <container_name> -p <host_port>:<container_port>  ghcr.io/rajanagori/nightingale:stable /bin/bash
+    
+12. **Assign a Name to Containers**
+    
+    ```docker
+    docker run --name <container_name> -p <host_port>:<container_port> ghcr.io/rajanagori/nightingale:stable /bin/bash
     ```
+    
+
+---
+
+## **Optional Tool Activation**
+
+Once you have accessed the terminal via [`localhost:8080`](http://localhost:8080/), you can use the `activate` command to enable additional tools.
+
+### **Check Available Options**
+
+To view the available options, type the following command:
+
+```bash
+activate --help
+Usage: /usr/local/bin/activate [option]
+Options:
+  zsh        Activate Zsh
+  metasploit Activate Metasploit
+  python     Activate Python modules
+  go         Activate Go modules
+  --help     Display this help message
+  --list     List available tools
+```
+
+### **Activating Tools**
+
+- **To activate Zsh:**
+
+Run the following command:
+
+```bash
+activate zsh
+```
+
+This will install and activate Zsh for your container.
+
+- **To activate Metasploit:**
+
+Run the following command:
+
+```bash
+activate metasploit
+```
+
+---
+
+This guide should make it easier to install, configure, and get started with Nightingale. Feel free to contribute or raise issues on the [GitHub repository](https://github.com/RAJANAGORI/Nightingale).
+
+Happy testing!

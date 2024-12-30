@@ -64,6 +64,8 @@
 * Ghauri
 * Detect Secrects
 * Gitleaks
+* Hashcat
+* interactsh
 
 ### Network VAPT tools
 
